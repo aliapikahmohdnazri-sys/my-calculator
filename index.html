@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFP: Agro-Bioscience Derivative Lab</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <!-- Lucide Icons for clean dashboard iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .equation-box {
+            background: rgba(243, 244, 246, 0.85);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .scenario-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scenario-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-emerald-900 to-teal-950 text-white shadow-lg border-b border-emerald-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-amber-500 rounded-xl text-emerald-950 shadow-md">
+                    <i data-lucide="microscope" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">SFP: Agro Product Technology</span>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight">Agro-Bioscience Calculus Lab</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-700/50 text-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium text-emerald-200">Interactive Derivative Visualization Simulator</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+        
+        <!-- SELECT SCENARIO SECTION -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Select Agro-Product Processing Scenario</h2>
+                    <p class="text-xs text-slate-500">Each scenario utilizes distinct biochemical properties and calculus derivatives to optimize production yield.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Mango Scenario Card -->
+                <button onclick="switchScenario('mango')" id="btn-mango" class="scenario-card text-left p-5 bg-white rounded-2xl border-2 border-emerald-600 shadow-sm flex flex-col justify-between h-full group">
+                    <div class="flex items-start justify-between w-full mb-3">
+                        <div class="p-2 bg-amber-100 rounded-lg text-amber-600 group-hover:scale-110 transition-transform">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Physiology</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">Harumanis Mango Ripening</h3>
+                        <p class="text-xs text-slate-500 mt-1">Modeling sugar accumulation rates (°Brix/day) to capture optimal sweetness profile post-harvest.</p>
+                    </div>
+                </button>
+
+                <!-- Pepper Scenario Card -->
+                <button onclick="switchScenario('pepper')" id="btn-pepper" class="scenario-card text-left p-5 bg-white rounded-2xl border-2 border-transparent shadow-sm flex flex-col justify-between h-full group">
+                    <div class="flex items-start justify-between w-full mb-3">
+                        <div class="p-2 bg-slate-100 rounded-lg text-slate-700 group-hover:scale-110 transition-transform">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-800 px-2 py-0.5 rounded">Thermal</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">Pepper Dehydration Kinetics</h3>
+                        <p class="text-xs text-slate-500 mt-1">Analyzing moisture decay rates (%/hour) in Kuching variety black pepper during drying operations.</p>
+                    </div>
+                </button>
+
+                <!-- Cocoa Scenario Card -->
+                <button onclick="switchScenario('cocoa')" id="btn-cocoa" class="scenario-card text-left p-5 bg-white rounded-2xl border-2 border-transparent shadow-sm flex flex-col justify-between h-full group">
+                    <div class="flex items-start justify-between w-full mb-3">
+                        <div class="p-2 bg-orange-100 rounded-lg text-orange-700 group-hover:scale-110 transition-transform">
+                            <i data-lucide="test-tube" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 px-2 py-0.5 rounded">Bioprocess</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">Cocoa Fermentation Heat</h3>
+                        <p class="text-xs text-slate-500 mt-1">Tracking heating velocity (°C/day) of microbial heap fermentation to secure premium flavor precursors.</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCENARIO SCENARIO INTRODUCTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-700 font-semibold text-sm mb-3">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        <span class="uppercase tracking-wider font-bold">Research Investigation Scenario</span>
+                    </div>
+                    <h2 id="scenario-title" class="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight">
+                        Optimizing Agro-Processing Yields
+                    </h2>
+                    <p id="scenario-desc" class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base">
+                        Select an agro-processing scenario above to begin parsing physical rates of changes.
+                    </p>
+                </div>
+                
+                <!-- Research Credentials -->
+                <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-500">
+                    <div class="flex items-start gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                        <span><strong>Data Source:</strong> <span id="research-source">Malaysian Agricultural Research Data</span></span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                        <span><strong>Agro-variety:</strong> <span id="agro-variety">Species Profile</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAT / TARGET RULES PANEL -->
+            <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-lg text-amber-400 mb-3 flex items-center gap-2">
+                        <i data-lucide="target" class="w-5 h-5 text-amber-400"></i>
+                        Engineering Targets
+                    </h3>
+                    <ul id="agro-rules" class="space-y-3.5 text-xs text-emerald-100">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+                <div class="mt-6 p-3 bg-emerald-900/40 rounded-xl border border-emerald-700/30 text-center text-[11px] text-emerald-200">
+                    Applied calculus provides precise operational trigger conditions for automation.
+                </div>
+            </div>
+        </section>
+
+        <!-- MATHEMATICAL MODELING SECTION -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-700 font-semibold text-sm mb-2">
+                        <i data-lucide="binary" class="w-4 h-4"></i>
+                        <span>CALCULUS FRAMEWORK</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Primary Function f(x) vs First Derivative f'(x)</h3>
+                    <p class="text-slate-500 text-xs mt-1">The derivative directly calculates the instantaneous rate of change (slope of tangent line).</p>
+                </div>
+                <div class="bg-amber-50 text-amber-950 text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-200 self-start md:self-auto flex items-center gap-1.5">
+                    <span id="independent-variable" class="font-mono bg-amber-100 px-1 rounded text-amber-800">x</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Function f(x) Card -->
+                <div class="equation-box p-6 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Primary Function model f(x)</span>
+                    <div id="fx-math" class="text-lg sm:text-2xl text-slate-800 py-3 overflow-x-auto"></div>
+                    <p id="fx-math-desc" class="text-slate-500 text-xs mt-3 leading-relaxed">
+                        Loading model details...
+                    </p>
+                </div>
+
+                <!-- Derivative f'(x) Card -->
+                <div class="equation-box p-6 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Analytical Derivative f'(x)</span>
+                    <div id="fpx-math" class="text-lg sm:text-2xl text-slate-800 py-3 overflow-x-auto"></div>
+                    <p id="fpx-math-desc" class="text-slate-500 text-xs mt-3 leading-relaxed">
+                        Loading derivative details...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE DASHBOARD GRAPH & CONTROLS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Graph Section -->
+            <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-emerald-700 font-semibold text-sm mb-1">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                <span>INTERACTIVE AGRO-TECH SIMULATOR</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-950">Dynamic Slope Tangent Pivot Chart</h3>
+                        </div>
+                        <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-3">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-500"></span> f(x) Process Accumulation</span>
+                            <span class="flex items-center gap-1"><span class="w-3.5 h-0.5 bg-emerald-600 inline-block"></span> Tangent Line representing f'(x)</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-500 text-xs mb-4">
+                        💡 <strong>Calculus Playground:</strong> Slide or click directly on any coordinate along the curve. The green line represents the **geometric tangent line** ($y = f'(x_0)(x - x_0) + f(x_0)$), showcasing how the derivative determines rate limits.
+                    </p>
+
+                    <div class="relative w-full h-[320px] sm:h-[420px]">
+                        <canvas id="ripeningChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                    <span id="chart-disclaimer">Simulations mapped via Chart.js dynamically</span>
+                    <span>© SFP Agro-Product Technologies</span>
+                </div>
+            </div>
+
+            <!-- Controller / Output Panel -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Day Slider Panel -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <h4 class="font-bold text-slate-900 text-sm mb-4 flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="text-emerald-700 w-4 h-4"></i>
+                        Control Observation Node
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center bg-slate-100 px-4 py-2.5 rounded-xl">
+                            <span id="slider-label" class="text-xs text-slate-500 font-semibold">Post-Harvest Duration</span>
+                            <span id="day-badge" class="bg-emerald-900 text-white font-extrabold text-sm px-2.5 py-1 rounded-md">
+                                Loading...
+                            </span>
+                        </div>
+                        
+                        <input 
+                            type="range" 
+                            id="daySlider" 
+                            min="0" 
+                            max="12" 
+                            step="0.1" 
+                            value="5.5" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-800"
+                        />
+                        
+                        <div class="flex justify-between text-[10px] text-slate-400 font-bold px-1">
+                            <span id="slider-min-label">0</span>
+                            <span id="slider-mid-label">6</span>
+                            <span id="slider-max-label">12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Calculus Calculations -->
+                <div class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl p-6 shadow-lg flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <h4 class="font-bold text-xs tracking-wider text-amber-400 uppercase">Calculus Solver Engine</h4>
+                            <div class="flex items-center gap-1 text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">
+                                <i data-lucide="cpu" class="w-3 h-3 text-emerald-400"></i> Active Matrix
+                            </div>
+                        </div>
+
+                        <!-- Real-time outputs -->
+                        <div class="space-y-5">
+                            <div>
+                                <span id="label-fx-output" class="text-slate-400 text-[10px] font-bold uppercase tracking-widest block mb-1">
+                                    Calculated Sugars f(x)
+                                </span>
+                                <div class="flex items-baseline gap-2">
+                                    <span id="output-fx" class="text-3xl font-black text-amber-400">--</span>
+                                    <span id="unit-fx" class="text-slate-300 text-sm font-semibold">°Brix</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span id="label-fpx-output" class="text-slate-400 text-[10px] font-bold uppercase tracking-widest block mb-1">
+                                    Instantaneous Velocity f'(x)
+                                </span>
+                                <div class="flex items-baseline gap-2">
+                                    <span id="output-fpx" class="text-3xl font-black text-emerald-400">--</span>
+                                    <span id="unit-fpx" class="text-slate-300 text-sm font-semibold">°Brix / day</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Bioscience Layman Interpretation -->
+                    <div class="mt-6 pt-5 border-t border-slate-800">
+                        <span class="text-amber-400 text-[10px] font-extrabold tracking-widest uppercase block mb-2">
+                            Bioscience Operational Advisory
+                        </span>
+                        <p id="layman-explanation" class="text-slate-200 text-xs sm:text-sm leading-relaxed font-medium">
+                            Analyzing dynamics...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REGULATORY COMPLIANCE AND ACADEMIC META -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100">
+            <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="text-emerald-700 w-5 h-5"></i>
+                Academic Syllabus Alignment: Application of Derivatives
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-2">Importance of $f'(x)$ in Industrial Bioscience</h4>
+                    <p>
+                        In Agro-Product Engineering, processes are dynamic, not static. While measuring total states ($f(x)$) provides standard quality assurance, examining rate boundaries ($f'(x)$) allows process optimization. Knowing the maximum rate of change prevents food degradation and saves heavy manufacturing energy overheads.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-2">Agro-technology Core Integration</h4>
+                    <p>
+                        The calculation models used here align with parameters from Malaysian biotechnology development strategies. They model the exact physical variables monitored inside high-tech sensor loops within smart greenhouse chambers and industrial food dryers across Malaysia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div>
+                <p class="font-semibold text-slate-300">Biotechnology & Post-Harvest Calculus Lab Companion</p>
+                <p class="mt-1">Designed for SFP: Agro Product Technology curriculum in Perlis and nationwide campuses.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://www.mardi.gov.my" target="_blank" class="hover:text-amber-400 transition-colors">MARDI Web Portal</a>
+                <span>•</span>
+                <a href="https://www.koko.gov.my" target="_blank" class="hover:text-amber-400 transition-colors">Malaysian Cocoa Board</a>
+                <span>•</span>
+                <a href="https://www.mpb.gov.my" target="_blank" class="hover:text-amber-400 transition-colors">Malaysian Pepper Board</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // SCENARIOS DATABASES
+        const scenarios = {
+            mango: {
+                id: 'mango',
+                title: 'Harumanis Mango Sugar Accumulation Dynamics',
+                variety: 'Mangifera indica cv. Harumanis (MA 128)',
+                source: 'MARDI Post-Harvest Biotechnology Division (mardi.gov.my)',
+                description: 'Post-harvest ripening tracks starch-to-sugar conversion. Peak ripening speed indicates the maximum metabolic enzyme rate, marking the ideal moment for high-viscosity pulp processing before tissue integrity collapses.',
+                independentVar: 'Independent Variable (x) = Days Post-Harvest',
+                sliderLabel: 'Post-Harvest Duration',
+                y1Label: 'Sugar Content f(x) (°Brix)',
+                y2Label: 'Ripening Velocity f\'(x) (°Brix/Day)',
+                labelFxOutput: 'Calculated Sugars f(x)',
+                labelFpxOutput: 'Instantaneous Ripening Velocity f\'(x)',
+                unitFx: '°Brix',
+                unitFpx: '°Brix/day',
+                xMin: 0,
+                xMax: 12,
+                xStep: 0.1,
+                xInit: 5.5,
+                y1Min: 0,
+                y1Max: 20,
+                y2Min: 0,
+                y2Max: 3,
+                fxFormula: "f(x) = 4.0 + \\frac{14.0}{1 + e^{-0.6(x - 5.5)}}",
+                fpxFormula: "f'(x) = \\frac{8.4 e^{-0.6(x-5.5)}}{(1 + e^{-0.6(x-5.5)})^2}",
+                fxDesc: 'Models total soluble solids accumulative growth (°Brix) over 12 ripening days. Base green-unripe level starts at 4.0 °Brix, reaching a mature maximum plateau of 18.0 °Brix.',
+                fpxDesc: 'Computes the derivative representing sweetness accumulation velocity. Maximum rate is achieved at inflection midpoint on Day 5.5.',
+                rules: [
+                    { num: '1', name: 'Low sugar (< 6°Brix)', text: 'Unripe window. High structural protopectin. Suitable exclusively for international marine bulk-shipping.' },
+                    { num: '2', name: 'Max Velocity Peak (f\' max)', text: 'Day 5.5. High cellulase activity. Optimal harvest point for premium industrial paste extraction.' },
+                    { num: '3', name: 'Stable Plateaus (> 16°Brix)', text: 'Fully ripe table consumption. Extreme bruising hazard if mechanical sorting is deployed.' }
+                ],
+                calc: function(x) {
+                    const A = 4.0;
+                    const B = 14.0;
+                    const k = 0.6;
+                    const x0 = 5.5;
+                    const fx = A + (B / (1 + Math.exp(-k * (x - x0))));
+                    const expTerm = Math.exp(-k * (x - x0));
+                    const fpx = (B * k * expTerm) / Math.pow(1 + expTerm, 2);
+                    return { fx, fpx };
+                },
+                getAdvisory: function(x, fx, fpx) {
+                    if (x < 2) {
+                        return `🟢 <strong>Green-Mature Export Window:</strong> Sweetness is extremely low at ${fx.toFixed(1)} °Brix. The ripening velocity is static at ${fpx.toFixed(2)} °Brix/day. Excellent shipping resilience.`;
+                    } else if (x < 4.5) {
+                        return `🟡 <strong>Pre-Ripening Initiation:</strong> Starch-to-sugar hydrolytic enzymes are active. The velocity is accelerating up to ${fpx.toFixed(2)} °Brix/day.`;
+                    } else if (Math.abs(x - 5.5) <= 0.4) {
+                        return `🔥 <strong>Climacteric Ripening Peak (Inflection Point):</strong> Velocity has hit absolute mathematical maximum of ${fpx.toFixed(2)} °Brix/day. Tissue cell-walls are breaking down at peak rate. Purée now!`;
+                    } else if (x < 8.5) {
+                        return `🟠 <strong>Post-Peak Softening Phase:</strong> Soluble sugars are high (${fx.toFixed(1)} °Brix), but the velocity is decelerating (${fpx.toFixed(2)} °Brix/day) as starch reserves deplete.`;
+                    } else {
+                        return `🚨 <strong>Senescence State:</strong> Sugars have flatlined near ${fx.toFixed(1)} °Brix (f'(x) approaching zero). Fruit cell-walls are structurally highly fragile. Mold infection danger.`;
+                    }
+                }
+            },
+            pepper: {
+                id: 'pepper',
+                title: 'Sarawak Black Pepper Dehydration Kinetics',
+                variety: 'Piper nigrum cv. Kuching',
+                source: 'Malaysian Pepper Board R&D Center (mpb.gov.my)',
+                description: 'Thermal drying is modeled to reduce moisture down to safety limits (<12%). Finding the critical rate deceleration point helps managers toggle heat levels to prevent loss of volatile piperine compounds.',
+                independentVar: 'Independent Variable (x) = Drying Duration (Hours)',
+                sliderLabel: 'Drying Time',
+                y1Label: 'Moisture Content f(x) (%)',
+                y2Label: 'Drying Rate f\'(x) (%/Hour)',
+                labelFxOutput: 'Moisture Level f(x)',
+                labelFpxOutput: 'Dehydration Velocity f\'(x)',
+                unitFx: '%',
+                unitFpx: '%/hour',
+                xMin: 0,
+                xMax: 16,
+                xStep: 0.1,
+                xInit: 4.0,
+                y1Min: 0,
+                y1Max: 80,
+                y2Min: -16,
+                y2Max: 0,
+                fxFormula: "f(x) = 12.0 + 58.0 e^{-0.25 x}",
+                fpxFormula: "f'(x) = -14.5 e^{-0.25 x}",
+                fxDesc: 'Examines moisture percentage decay during convective heating at 60°C. Starts at harvest wetness (70%), targeting standard storage safety moisture limits of 12%.',
+                fpxDesc: 'Calculates the negative drying rate (moisture loss velocity). Water removal is extreme initially, slowing down as moisture becomes chemically bound.',
+                rules: [
+                    { num: '1', name: 'Initial High Rates (< 2 hrs)', text: 'Free-water evaporation phase. Risk of surface cracking if heating rates exceed 15%/hour.' },
+                    { num: '2', name: 'Critical Deceleration Peak', text: 'Internal moisture diffusion becomes rate-limiting. Adjust air velocities to conserve energy.' },
+                    { num: '3', name: 'Equilibrium Plateau (12%)', text: 'Moisture level is stabilized. Drying process should be instantly cut off to prevent piperine loss.' }
+                ],
+                calc: function(x) {
+                    const fx = 12.0 + 58.0 * Math.exp(-0.25 * x);
+                    const fpx = -14.5 * Math.exp(-0.25 * x);
+                    return { fx, fpx };
+                },
+                getAdvisory: function(x, fx, fpx) {
+                    if (x < 2) {
+                        return `⚡ <strong>Constant Rate Period:</strong> Extremely aggressive drying at ${Math.abs(fpx).toFixed(1)}%/hour. Watch for structural pericarp casing defects due to high thermal gradient.`;
+                    } else if (x < 8) {
+                        return `📉 <strong>Falling Rate Period:</strong> Moisture removal rate has dropped to ${fpx.toFixed(2)}%/hour. Moisture at ${fx.toFixed(1)}%. Capillary action is now driving moisture transfer.`;
+                    } else if (fx <= 13) {
+                        return `✅ <strong>Target Preservation Threshold:</strong> Moisture is safe at ${fx.toFixed(1)}% (under 13%). The derivative $f'(x)$ is extremely low (${fpx.toFixed(2)}%/hour), cease active drying.`;
+                    } else {
+                        return `⏳ <strong>Over-Drying Danger:</strong> High-risk phase. Heat expenditure is wasted as moisture loss is stagnant. Essential oils could be burned off.`;
+                    }
+                }
+            },
+            cocoa: {
+                id: 'cocoa',
+                title: 'Cocoa Heap Fermentation Temperature Profiles',
+                variety: 'Theobroma cacao cv. MCB F1 (Malaysian Cocoa)',
+                source: 'Malaysian Cocoa Board Biotechnology Bulletin (koko.gov.my)',
+                description: 'Cocoa fermentation relies on aerobic thermophilic microflora. Calculating the temperature acceleration derivative helps technologists track aerobic yeast-to-bacterial succession to trigger rotation.',
+                independentVar: 'Independent Variable (x) = Fermentation Days',
+                sliderLabel: 'Fermentation Duration',
+                y1Label: 'Heap Temperature f(x) (°C)',
+                y2Label: 'Heating Rate f\'(x) (°C/Day)',
+                labelFxOutput: 'Heap Temp f(x)',
+                labelFpxOutput: 'Heating Velocity f\'(x)',
+                unitFx: '°C',
+                unitFpx: '°C/day',
+                xMin: 0,
+                xMax: 6,
+                xStep: 0.1,
+                xInit: 2.5,
+                y1Min: 25,
+                y1Max: 55,
+                y2Min: 0,
+                y2Max: 8,
+                fxFormula: "f(x) = 28.0 + \\frac{22.0}{1 + e^{-1.2(x - 2.5)}}",
+                fpxFormula: "f'(x) = \\frac{26.4 e^{-1.2(x-2.5)}}{(1 + e^{-1.2(x-2.5)})^2}",
+                fxDesc: 'Models temperature rise within fermentation box stacks from ambient 28°C up to 50°C, driven by acetic acid microbial heat generation.',
+                fpxDesc: 'Evaluates heating rate in °C per day. Identifies when microflora energy output peaks to schedule optimal pile aerating rotations.',
+                rules: [
+                    { num: '1', name: 'Anaerobic Yeast Phase (< 1.5 Days)', text: 'Ethanol synthesis. Temperatures remain low. Keep heap covered to sustain anaerobic states.' },
+                    { num: '2', name: 'Max Aerobic Heating Rate', text: 'Day 2.5. Acetic bacteria oxidation peaks. High derivative indicates maximum oxygen uptake.' },
+                    { num: '3', name: 'Acclimation Stage (50°C)', text: 'Flesh mucilage completely digested. Bean death achieved, triggering optimal flavor precursor synthesis.' }
+                ],
+                calc: function(x) {
+                    const A = 28.0;
+                    const B = 22.0;
+                    const k = 1.2;
+                    const x0 = 2.5;
+                    const fx = A + (B / (1 + Math.exp(-k * (x - x0))));
+                    const expTerm = Math.exp(-k * (x - x0));
+                    const fpx = (B * k * expTerm) / Math.pow(1 + expTerm, 2);
+                    return { fx, fpx };
+                },
+                getAdvisory: function(x, fx, fpx) {
+                    if (x < 1.5) {
+                        return `🧪 <strong>Anaerobic Ferment:</strong> Temperature is ${fx.toFixed(1)}°C. Yeasts convert pulp sugars to ethanol. Low heating speed of ${fpx.toFixed(2)}°C/day.`;
+                    } else if (Math.abs(x - 2.5) <= 0.3) {
+                        return `🔥 <strong>Peak Oxidation Inflection (Day 2.5):</strong> Acetic bacteria are working at peak speed! Temperature velocity is ${fpx.toFixed(2)}°C/day. Aerate now!`;
+                    } else if (x < 4.5) {
+                        return `🌡️ <strong>Active Proteolysis Stage:</strong> Temperatures are stabilizing near ${fx.toFixed(1)}°C. High heat digests proteins into chocolate flavor precursors.`;
+                    } else {
+                        return `🍫 <strong>Curing Termination:</strong> Target temp reached (${fx.toFixed(1)}°C). Microorganisms are exhausting feedstock. Terminate heap to prevent mold.`;
+                    }
+                }
+            }
+        };
+
+        let currentScenario = 'mango';
+        let ripeningChart = null;
+
+        // RENDER KA-TEX MATHEMATICAL EQUATIONS
+        function renderMathForScenario(sc) {
+            try {
+                katex.render(sc.fxFormula, document.getElementById("fx-math"), { throwOnError: false, displayMode: true });
+                katex.render(sc.fpxFormula, document.getElementById("fpx-math"), { throwOnError: false, displayMode: true });
+            } catch (err) {
+                console.error("KaTeX failed to render: ", err);
+            }
+        }
+
+        // SCENARIO TOGGLER
+        function switchScenario(scKey) {
+            currentScenario = scKey;
+            
+            // Set active styles in buttons
+            ['mango', 'pepper', 'cocoa'].forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                if (k === scKey) {
+                    btn.classList.add('border-emerald-600', 'ring-2', 'ring-emerald-600/20');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-emerald-600', 'ring-2', 'ring-emerald-600/20');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            const sc = scenarios[scKey];
+
+            // Update details
+            document.getElementById('scenario-title').innerText = sc.title;
+            document.getElementById('scenario-desc').innerText = sc.description;
+            document.getElementById('research-source').innerText = sc.source;
+            document.getElementById('agro-variety').innerText = sc.variety;
+            document.getElementById('independent-variable').innerText = sc.independentVar;
+            document.getElementById('fx-math-desc').innerText = sc.fxDesc;
+            document.getElementById('fpx-math-desc').innerText = sc.fpxDesc;
+            document.getElementById('slider-label').innerText = sc.sliderLabel;
+            
+            document.getElementById('label-fx-output').innerText = sc.labelFxOutput;
+            document.getElementById('label-fpx-output').innerText = sc.labelFpxOutput;
+            document.getElementById('unit-fx').innerText = sc.unitFx;
+            document.getElementById('unit-fpx').innerText = sc.unitFpx;
+
+            // Rebuild Agro Rules
+            const rulesUl = document.getElementById('agro-rules');
+            rulesUl.innerHTML = '';
+            sc.rules.forEach(rule => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `
+                    <span class="p-1 bg-emerald-700 rounded-md text-amber-300 font-mono font-bold mt-0.5">${rule.num}</span>
+                    <span><strong>${rule.name}:</strong> ${rule.text}</span>
+                `;
+                rulesUl.appendChild(li);
+            });
+
+            // Adjust slider ranges
+            const slider = document.getElementById('daySlider');
+            slider.min = sc.xMin;
+            slider.max = sc.xMax;
+            slider.step = sc.xStep;
+            slider.value = sc.xInit;
+
+            document.getElementById('slider-min-label').innerText = `${sc.xMin}`;
+            document.getElementById('slider-mid-label').innerText = `${((sc.xMax - sc.xMin) / 2).toFixed(1)}`;
+            document.getElementById('slider-max-label').innerText = `${sc.xMax}`;
+
+            renderMathForScenario(sc);
+            rebuildChart(sc);
+            updateInterface(sc.xInit);
+        }
+
+        // CALCULATE DATASETS
+        function getScenarioDatasets(sc, selectedX) {
+            const labels = [];
+            const fxData = [];
+            const fpxData = [];
+            const tangentData = [];
+
+            const steps = 60;
+            const range = sc.xMax - sc.xMin;
+            const stepVal = range / steps;
+
+            // Generate regular curves
+            for (let i = 0; i <= steps; i++) {
+                const curX = sc.xMin + (i * stepVal);
+                labels.push(parseFloat(curX.toFixed(2)));
+                
+                const calcObj = sc.calc(curX);
+                fxData.push(calcObj.fx);
+                fpxData.push(calcObj.fpx);
+            }
+
+            // Generate tangent line at selectedX: y_tan = f'(selectedX) * (x - selectedX) + f(selectedX)
+            const selEval = sc.calc(selectedX);
+            const slope = selEval.fpx;
+            const y0 = selEval.fx;
+
+            for (let i = 0; i <= steps; i++) {
+                const curX = sc.xMin + (i * stepVal);
+                const tanY = slope * (curX - selectedX) + y0;
+                // Bound the tangent line in drawing area for aesthetic cleanness
+                if (tanY >= sc.y1Min && tanY <= sc.y1Max) {
+                    tangentData.push({ x: parseFloat(curX.toFixed(2)), y: tanY });
+                } else {
+                    tangentData.push({ x: parseFloat(curX.toFixed(2)), y: null });
+                }
+            }
+
+            return { labels, fxData, fpxData, tangentData };
+        }
+
+        // CHART REBUILD UTILITY
+        function rebuildChart(sc) {
+            const chartData = getScenarioDatasets(sc, sc.xInit);
+            
+            if (ripeningChart) {
+                ripeningChart.destroy();
+            }
+
+            const ctx = document.getElementById('ripeningChart').getContext('2d');
+            
+            ripeningChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartData.labels,
+                    datasets: [
+                        {
+                            label: sc.y1Label,
+                            data: chartData.fxData,
+                            borderColor: '#f59e0b', // Amber
+                            backgroundColor: 'rgba(245, 158, 11, 0.05)',
+                            borderWidth: 3.5,
+                            yAxisID: 'y1Axis',
+                            tension: 0.3,
+                            pointRadius: 0,
+                            pointHitRadius: 10,
+                            order: 1
+                        },
+                        {
+                            label: sc.y2Label,
+                            data: chartData.fpxData,
+                            borderColor: '#0284c7', // Sky Blue
+                            backgroundColor: 'rgba(2, 132, 199, 0.03)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            yAxisID: 'y2Axis',
+                            tension: 0.3,
+                            pointRadius: 0,
+                            pointHitRadius: 10,
+                            order: 2
+                        },
+                        {
+                            label: 'Tangent Line (Slope)',
+                            data: chartData.tangentData.map(d => d.y),
+                            borderColor: '#10b981', // Emerald
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            yAxisID: 'y1Axis',
+                            order: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#e2e8f0',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: sc.xMin,
+                            max: sc.xMax,
+                            title: {
+                                display: true,
+                                text: sc.independentVar.split(' = ')[1],
+                                color: '#475569',
+                                font: {
+                                    size: 11,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            }
+                        },
+                        y1Axis: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            min: sc.y1Min,
+                            max: sc.y1Max,
+                            title: {
+                                display: true,
+                                text: sc.y1Label,
+                                color: '#b45309',
+                                font: {
+                                    size: 11,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            }
+                        },
+                        y2Axis: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            min: sc.y2Min,
+                            max: sc.y2Max,
+                            title: {
+                                display: true,
+                                text: sc.y2Label,
+                                color: '#0369a1',
+                                font: {
+                                    size: 11,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            }
+                        }
+                    },
+                    onClick: (e) => {
+                        const chartArea = ripeningChart.chartArea;
+                        // Use raw position parsing to find closest X index value
+                        const xVal = ripeningChart.scales.x.getValueForPixel(e.x);
+                        if (xVal >= sc.xMin && xVal <= sc.xMax) {
+                            const slider = document.getElementById('daySlider');
+                            slider.value = xVal.toFixed(1);
+                            updateInterface(parseFloat(xVal.toFixed(1)));
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'verticalHighlight',
+                    afterDraw: (chart) => {
+                        const slider = document.getElementById('daySlider');
+                        const curX = parseFloat(slider.value);
+                        if (chart.scales.x) {
+                            const ctx = chart.ctx;
+                            const xPixel = chart.scales.x.getPixelForValue(curX);
+                            const topY = chart.scales.y1Axis.top;
+                            const bottomY = chart.scales.y1Axis.bottom;
+
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.moveTo(xPixel, topY);
+                            ctx.lineTo(xPixel, bottomY);
+                            ctx.lineWidth = 1.5;
+                            ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
+                            ctx.setLineDash([4, 4]);
+                            ctx.stroke();
+
+                            // Highlight intercept point coordinates
+                            const activeEval = sc.calc(curX);
+                            const y1Pixel = chart.scales.y1Axis.getPixelForValue(activeEval.fx);
+                            ctx.beginPath();
+                            ctx.arc(xPixel, y1Pixel, 6, 0, 2 * Math.PI);
+                            ctx.fillStyle = '#f59e0b';
+                            ctx.strokeStyle = '#fff';
+                            ctx.lineWidth = 2;
+                            ctx.fill();
+                            ctx.stroke();
+                            
+                            ctx.restore();
+                        }
+                    }
+                }]
+            });
+        }
+
+        // PROCESS ENGINE UPDATER
+        function updateInterface(xVal) {
+            const sc = scenarios[currentScenario];
+            
+            // Calculate corresponding values
+            const evals = sc.calc(xVal);
+
+            // Interface text bindings
+            document.getElementById('day-badge').innerText = `${parseFloat(xVal).toFixed(1)}`;
+            document.getElementById('output-fx').innerText = evals.fx.toFixed(2);
+            document.getElementById('output-fpx').innerText = evals.fpx.toFixed(2);
+
+            // Dynamic explanation delivery
+            const adviceHTML = sc.getAdvisory(xVal, evals.fx, evals.fpx);
+            document.getElementById('layman-explanation').innerHTML = adviceHTML;
+
+            // Update Chart datasets
+            const chartData = getScenarioDatasets(sc, xVal);
+            ripeningChart.data.datasets[0].data = chartData.fxData;
+            ripeningChart.data.datasets[1].data = chartData.fpxData;
+            ripeningChart.data.datasets[2].data = chartData.tangentData.map(d => d.y);
+            
+            ripeningChart.update('none'); // silent update prevents annoying redraw delays
+        }
+
+        // SLIDER CONTROL EVENT LISTENER
+        document.getElementById('daySlider').addEventListener('input', function(e) {
+            updateInterface(parseFloat(e.target.value));
+        });
+
+        // WINDOW LOAD EXECUTION
+        window.onload = function() {
+            // Set initial scenario mapping on load
+            switchScenario('mango');
+        };
+    </script>
+</body>
+</html>
